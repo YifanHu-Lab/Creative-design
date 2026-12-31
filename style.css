@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{--paper:#faf9f4;--ink:#203d35;--line:#203d3526;--accent:#a95a39}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px Arial,sans-serif}
+body.night{--paper:#1d2b2b;--ink:#fff4dd;--line:#fff3;--accent:#ffb479}
+header,strong,nav button,.bar,main{display:flex;align-items:center}
+header{height:76px;padding:0 3vw;justify-content:space-between;border-bottom:1px solid var(--line);letter-spacing:2px;font-size:12px}
+strong{gap:12px;font:600 21px Georgia;letter-spacing:4px}
+button{color:inherit;font:inherit;background:none;border:none;cursor:pointer;padding:11px 16px;border-radius:30px;white-space:nowrap}
+button:hover{background:var(--line)}
+#theme{border:1px solid var(--line)}
+main{height:calc(100dvh - 76px);align-items:stretch}
+aside{width:clamp(310px,28vw,440px);padding:5vh 3vw 20px;overflow:auto}
+small{letter-spacing:2px;color:var(--accent);font-weight:bold}
+h1{font:normal clamp(38px,3.6vw,64px) Georgia;margin:14px 0}
+i{color:var(--accent)}
+p{font-size:13px;margin:0 0 4vh}
+nav button{width:100%;border-radius:0;border-top:1px solid var(--line);padding:clamp(9px,1.6vh,19px) 6px;gap:20px}
+nav b{font:italic 16px Georgia;opacity:.65}
+nav .active{color:var(--accent);font-weight:bold}
+nav .active:after{content:'↗';margin-left:auto}
+#tour,.bar .active{background:var(--ink);color:var(--paper)}
+#tour{width:100%;margin:22px 0;padding:15px}
+footer,#hint{font-size:12px;line-height:1.8;opacity:.76}
+section{flex:1;position:relative;min-width:0;background:radial-gradient(#faf7eb,#dedfd6);overflow:hidden}
+.night section{background:radial-gradient(#675847,#182737)}
+canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.bar,#zoom,#hint,output{position:absolute}
+.bar,#zoom,output{background:var(--paper);border-radius:28px;padding:4px;box-shadow:0 5px 24px #20251712}
+.bar,#hint{left:50%;transform:translateX(-50%);white-space:nowrap}
+.bar{top:20px}
+#zoom{right:20px;bottom:24px;display:grid;font-size:20px}
+#zoom button{padding:9px;width:42px}
+#hint{bottom:20px;pointer-events:none}
+output{left:20px;bottom:20px;padding:10px 15px}
+@media(max-width:850px){
+header{height:56px;padding:0 16px}header span,small,footer,#hint{display:none}
+strong{font-size:16px}main{height:calc(100dvh - 56px);flex-direction:column-reverse}
+aside{width:100%;padding:14px 16px;position:relative}
+h1{font-size:30px;margin:0}p{margin:6px 0 12px;font-size:12px}
+#tour{position:absolute;right:14px;top:20px;margin:0;width:auto;padding:10px 14px}
+nav{display:flex;overflow:auto;gap:6px}nav button{border:1px solid var(--line);border-radius:24px;padding:9px 14px;width:auto}nav b,nav .active:after{display:none}
+#zoom{right:8px;bottom:8px}#zoom button{padding:6px;width:35px}.bar{top:10px}output{left:9px;bottom:9px}}
